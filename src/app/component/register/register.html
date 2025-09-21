@@ -1,0 +1,96 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+  <div class="register-container">
+    <div class="register-box">
+      <h2 class="title">Create Account ✨</h2>
+      <p class="subtitle">Join us to get started</p>
+
+      <!-- Full Name -->
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Username"
+          name="fullName"
+          formControlName="fullName"
+          required
+          [ngClass]="{
+            'is-invalid': registerForm.get('fullName')?.invalid && (registerForm.get('fullName')?.dirty || registerForm.get('fullName')?.touched),
+            'is-valid': registerForm.get('fullName')?.valid && (registerForm.get('fullName')?.dirty || registerForm.get('fullName')?.touched)
+          }"
+        />
+        <div *ngIf="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched" class="error-msg">
+          Name must be at least 3 characters
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Email"
+          name="email"
+          formControlName="email"
+          required
+          [ngClass]="{
+            'is-invalid': registerForm.get('email')?.invalid && (registerForm.get('email')?.dirty || registerForm.get('email')?.touched),
+            'is-valid': registerForm.get('email')?.valid && (registerForm.get('email')?.dirty || registerForm.get('email')?.touched)
+          }"
+        />
+        <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="error-msg">
+          Email must be valid
+        </div>
+      </div>
+
+      <!-- Mobile -->
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Mobile Number"
+          name="mobile"
+          formControlName="mobile"
+          required
+          [ngClass]="{
+            'is-invalid': registerForm.get('mobile')?.invalid && (registerForm.get('mobile')?.dirty || registerForm.get('mobile')?.touched),
+            'is-valid': registerForm.get('mobile')?.valid && (registerForm.get('mobile')?.dirty || registerForm.get('mobile')?.touched)
+          }"
+        />
+        <div *ngIf="registerForm.get('mobile')?.invalid && registerForm.get('mobile')?.touched" class="error-msg">
+          Mobile must be 10-11 digits
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <input
+          type="password"
+          placeholder="Password"
+          name="password"
+          formControlName="password"
+          required
+          [ngClass]="{
+            'is-invalid': registerForm.get('password')?.invalid && (registerForm.get('password')?.dirty || registerForm.get('password')?.touched),
+            'is-valid': registerForm.get('password')?.valid && (registerForm.get('password')?.dirty || registerForm.get('password')?.touched)
+          }"
+        />
+        <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="error-msg">
+          Password must be at least 6 characters
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="input-group">
+        <input
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm Password"
+        />
+        <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched" class="error-msg">
+          Passwords must match
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <button type="submit" class="register-btn" [disabled]="registerForm.invalid">Register</button>
+      <button type="button" class="reset-btn" (click)="onReset()">Reset</button>
+    </div>
+  </div>
+</form>

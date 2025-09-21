@@ -1,0 +1,52 @@
+<form [formGroup]="loginForm" (ngSubmit)="onsubmit()">
+  <div class="login-container">
+    <div class="login-box">
+      <h2 class="title">Welcome Back 👋</h2>
+      <p class="subtitle">Login to continue</p>
+
+      <!-- Username -->
+      <div class="input-group">
+        <input 
+          type="text" 
+          placeholder="Username" 
+          name="username" 
+          formControlName="username" 
+          required
+          [ngClass]="{
+            'is-invalid': loginForm.get('username')?.invalid && (loginForm.get('username')?.touched || loginForm.get('username')?.dirty),
+            'is-valid': loginForm.get('username')?.valid && (loginForm.get('username')?.touched || loginForm.get('username')?.dirty)
+          }"
+        />
+        <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" class="error-msg">
+          Username must be valid
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <input 
+          type="password" 
+          placeholder="Password" 
+          name="password" 
+          formControlName="password" 
+          required
+          [ngClass]="{
+            'is-invalid': loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched),
+            'is-valid': loginForm.get('password')?.valid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)
+          }"
+        />
+        <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-msg">
+          Password must be at least 6 characters
+        </div>
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="loginForm.invalid">Login</button>
+      <button type="button" class="reset-btn" (click)="onrest()">Reset</button>
+
+      <div class="extra-links">
+        <a href="#">Forgot Password?</a>
+        <a href="#">Create Account</a>
+      </div>
+    </div>
+  </div>
+</form>

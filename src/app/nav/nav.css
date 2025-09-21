@@ -1,0 +1,113 @@
+/* Vibrant Gradient Navbar */
+.navbar {
+  background: linear-gradient(90deg, #ff6a00 0%, #ee0979 100%);
+  box-shadow: 0 4px 24px rgba(238, 9, 121, 0.2);
+  padding: 12px 0;
+  animation: fadeInDown 1s;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* Brand */
+.navbar-brand {
+  color: #fff;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 8px #ee0979;
+  transition: color 0.3s;
+}
+.navbar-brand:hover {
+  color: #ff6a00;
+}
+
+/* Nav Links */
+.nav-link {
+  color: #fff;
+  margin: 0 18px;
+  font-size: 1.1rem;
+  position: relative;
+  transition: color 0.3s, transform 0.3s;
+  padding: 8px 0;
+}
+.nav-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  border-radius: 2px;
+  transition: width 0.4s;
+}
+.nav-link:hover {
+  color: #ff6a00;
+  transform: scale(1.08);
+}
+.nav-link:hover::before {
+  width: 100%;
+}
+
+/* Active Link */
+.active {
+  color: #ee0979 !important;
+  font-weight: bold;
+  border-bottom: 3px solid #ff6a00;
+  background: transparent;
+}
+
+/* Buttons */
+.btn-login, .btn-register, .btn-logout {
+  padding: 7px 22px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-left: 12px;
+  box-shadow: 0 2px 8px rgba(255, 106, 0, 0.15);
+  border: none;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.btn-login {
+  background: linear-gradient(90deg, #ee0979 0%, #ff6a00 100%);
+  color: #fff;
+}
+.btn-login:hover {
+  background: #fff;
+  color: #ee0979;
+  box-shadow: 0 4px 16px #ee0979;
+}
+
+.btn-register {
+  background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+  color: #fff;
+}
+.btn-register:hover {
+  background: #fff;
+  color: #185a9d;
+  box-shadow: 0 4px 16px #43cea2;
+}
+
+.btn-logout {
+  background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+  color: #fff;
+}
+.btn-logout:hover {
+  background: #fff;
+  color: #dd2476;
+  box-shadow: 0 4px 16px #dd2476;
+}
+
+/* Toggle button custom */
+.custom-toggler {
+  border: none;
+  background: transparent;
+}
+.custom-toggler .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30'
+  xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,106,0,0.8)'
+  stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
